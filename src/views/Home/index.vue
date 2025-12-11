@@ -4,7 +4,6 @@
     import HomeNew from './components/HomeNew.vue'
     import HomeHot from './components/HomeHot.vue'
     import HomeProduct from './components/HomeProduct.vue'
-    import HomePanel from './components/HomePanel.vue'
 </script>
 
 <template>
@@ -15,16 +14,4 @@
     <HomeNew />
     <HomeHot />
     <HomeProduct />
-
-    <HomePanel title="新鲜好物" sub-title="111">
-        <div>
-            我是新鲜好物的插槽
-        </div>
-    </HomePanel>
-
-    <HomePanel title="人气推荐" sub-title="111">
-        <div>
-            我是人气推荐的插槽
-        </div>
-    </HomePanel>
 </template>
