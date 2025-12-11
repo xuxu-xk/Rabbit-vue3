@@ -2,7 +2,7 @@
 import axios from 'axios'
 
 const httpInstance = axios.create({
-    baseURL:'https://pcapi-xiaotuxian-front-devtest.itheima.net/home/category/head',
+    baseURL:'https://pcapi-xiaotuxian-front-devtest.itheima.net',
     timeout: 10000
 })
 
