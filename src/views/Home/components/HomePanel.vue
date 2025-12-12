@@ -1,12 +1,10 @@
 <script setup>
     defineProps({
-        Title:{
-            type: String,
-            default : '主标题'
+        title:{
+            type: String
         },
         subTitle:{
-            type: String,
-            default: '子标题'
+            type: String
         }
     })
 </script>
@@ -18,7 +16,7 @@
       <div class="head">
          <!-- 主标题和副标题 -->
         <h3>
-          {{ Title }}<small>{{subTitle}}</small>
+          {{ title }}<small>{{subTitle}}</small>
         </h3>
       </div>
       <!-- 主体内容区域 -->
