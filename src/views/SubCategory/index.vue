@@ -4,7 +4,7 @@
     import { useRoute } from 'vue-router';
     import GoodItem from '../Home/components/GoodItem.vue';
 
-    import {useCategoryFilter} from '@/views/SubCategory/componsables'
+    import {useCategoryFilter} from '@/views/SubCategory/componsables/useCategoryFilter'
 
     const route = useRoute()
 

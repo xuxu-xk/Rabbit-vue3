@@ -1,7 +1,8 @@
 <script setup>
 defineProps({
   goods: {
-    type: Object
+    type: Object,
+    default: () => ({})
   }
 })
 </script>

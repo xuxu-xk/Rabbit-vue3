@@ -6,6 +6,14 @@ import Login from '@/views/Login/index.vue'
 import Home from '@/views/Home/index.vue'
 import Category from '@/views/Category/index.vue'
 import SubCategory from '@/views/SubCategory/index.vue'
+import Detail from '@/views/Detail/index.vue'
+import CateList from '@/views/CateList/index.vue'
+import CheckOut from '@/views/CheckOut/index.vue'
+import Pay from '@/views/Pay/index.vue'
+import PayBack from '@/views/Pay/payBack.vue'
+import Member from '@/views/member/index.vue'
+import UserInfo from '@/views/member/components/userInfo.vue'
+import UserOrder from '@/views/member/components/userOrder.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -26,6 +34,40 @@ const router = createRouter({
         {
           path: 'category/sub/:id',
           component: SubCategory
+        },
+        {
+          path: 'detail/:id',
+          component: Detail
+        },
+        {
+          path: 'catelist',
+          component: CateList
+        },
+        {
+          path: 'checkout',
+          component: CheckOut
+        },
+        {
+          path: 'pay',
+          component: Pay
+        },
+        {
+          path: 'paycallback',
+          component: PayBack
+        },
+        {
+          path: 'member',
+          component: Member,
+          children: [
+            {
+              path: '',
+              component: UserInfo
+            },
+            {
+              path: 'userOrder',
+              component: UserOrder
+            }
+          ]
         }
       ]
     },

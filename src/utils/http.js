@@ -1,5 +1,8 @@
 //axios 基础封装
 import axios from 'axios'
+import { useUserStore } from '@/stores/userStore'
+import { ElMessage } from 'element-plus'
+import router from '@/router';
 
 const httpInstance = axios.create({
     baseURL:'https://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -9,6 +12,12 @@ const httpInstance = axios.create({
 // 添加请求拦截器
 httpInstance.interceptors.request.use(function (config) {
     // 在发送请求之前做些什么
+    // 从pinia获取token数据
+    const userStore = useUserStore()
+    // 2. 按照后端的要求拼接token数据
+    const token = userStore.userInfo.token
+    if (token)
+      config.headers.Authorization = `Bearer ${token}`
     return config;
   }, function (error) {
     // 对请求错误做些什么
@@ -23,7 +32,24 @@ httpInstance.interceptors.response.use(function (response) {
   }, function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
+
+    // 从pinia获取token数据
+    const userStore = useUserStore()
+    
+    // 统一错误提示
+    ElMessage({
+      type: 'warning',
+      message: error.response.data.message
+    })
+
+    // 401token失效处理
+    // 清除本地数据
+    // 跳转登录页
+    if(error.response.status === 401){
+      userStore.clearUserInfo()
+      router.push('/login')
+    }
     return Promise.reject(error);
   });
 
-  export default httpInstance
+export default httpInstance
